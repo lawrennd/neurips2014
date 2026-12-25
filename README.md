@@ -23,6 +23,18 @@ The notebooks can also be installed locally with pip install.
 pip install git+https://github.com/lawrennd/neurips2014.git
 ```
 
+#### Updated December 2026 with a named Jupyter kernel
+
+Run the analysis notebooks with the `NeurIPS 2014` kernel. From this repository, with the local `cmtutils` checkout beside it:
+
+```
+python3.11 -m venv .venv
+.venv/bin/pip install -e ../cmtutils plotly kaleido mlai jupyter ipykernel
+.venv/bin/python -m ipykernel install --user --name neurips2014 --display-name "NeurIPS 2014"
+```
+
+Then select **NeurIPS 2014** in Jupyter. Review scores, decisions and citation counts are read from the store named in `~/.cmt_user.cfg`. `GPy` is needed only by `Reviewer Calibration.ipynb`. `dowhy` is optional for the causal cells in `Acceptance Uplift Analysis.ipynb`.
+
 In 2014 [Corinna Cortes](http://research.google.com/pubs/author121.html) and I
 were NIPS program Co-Chairs. Alan Saul was our Program Manager. As part of the
 process we wrote a lot of scripts for processing the data. The scripts I wrote
